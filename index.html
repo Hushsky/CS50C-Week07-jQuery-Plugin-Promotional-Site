@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CS50C Week 7 jQuery Plugins Demo</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <!-- Main stylesheet is now located in the webroot folder -->
+    <link rel="stylesheet" href="webroot/style.css" />
   </head>
   <body>
     <header class="site-header">
@@ -84,11 +85,12 @@
       </div>
     </footer>
 
-    <!-- Local "jQuery-lite" library and plugins -->
-    <script src="assets/js/jquery-lite.js"></script>
-    <script src="assets/js/jquery.smoothScroll.js"></script>
-    <script src="assets/js/jquery.imageHighlight.js"></script>
-    <script src="assets/js/app.js"></script>
+    <!-- Local "jQuery-lite" library and plugins (now served from webroot/assets) -->
+    <script src="webroot/assets/js/jquery-lite.js"></script>
+    <script src="webroot/assets/js/jquery.smoothScroll.js"></script>
+    <script src="webroot/assets/js/jquery.imageHighlight.js"></script>
+    <!-- Main site JavaScript is now located in the webroot folder -->
+    <script src="webroot/app.js"></script>
   </body>
   </html>
 

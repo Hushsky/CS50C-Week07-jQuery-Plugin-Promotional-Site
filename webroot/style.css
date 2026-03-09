@@ -1,0 +1,279 @@
+/* Reset box sizing so padding and borders are included in width/height calculations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Use border-box sizing for easier layout math */
+}
+
+/* Global body styles: remove default margins and set base font and colors */
+body {
+  margin: 0; /* Remove default browser margin */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Modern, readable font stack */
+  background: #0f172a; /* Dark blue background color for the entire page */
+  color: #e5e7eb; /* Light gray text color for good contrast on dark background */
+}
+
+/* Default link appearance */
+a {
+  color: #38bdf8; /* Light blue color for links to stand out */
+  text-decoration: none; /* Remove underline for a cleaner look */
+}
+
+/* Link appearance on hover */
+a:hover {
+  text-decoration: underline; /* Reinstate underline on hover to show interactivity */
+}
+
+/* Constrain content width and center it on the page */
+.container {
+  width: min(100%, 960px); /* Limit maximum width while allowing full width on small screens */
+  margin: 0 auto; /* Center the container horizontally */
+  padding: 0 1.25rem; /* Add horizontal padding for breathing room */
+}
+
+/* Styles for the sticky header bar at the top */
+.site-header {
+  position: sticky; /* Keep the header fixed to the top when scrolling */
+  top: 0; /* Stick to the very top of the viewport */
+  z-index: 20; /* Ensure header appears above other content */
+  background: rgba(15, 23, 42, 0.9); /* Semi-transparent dark background for glass effect */
+  backdrop-filter: blur(12px); /* Blur content behind header for a frosted glass look */
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25); /* Subtle border under the header */
+}
+
+/* Layout for content inside the header */
+.site-header .container {
+  display: flex; /* Use flexbox to align header items */
+  align-items: center; /* Vertically center header items */
+  justify-content: space-between; /* Put title on the left and nav on the right */
+  padding: 1rem 1.25rem; /* Add space around header content */
+}
+
+/* Heading in the header section */
+.site-header h1 {
+  font-size: 1.1rem; /* Slightly larger than default text but not huge */
+  margin: 0; /* Remove default margin for tighter layout */
+  font-weight: 600; /* Semi-bold weight for emphasis */
+}
+
+/* Navigation links in the header */
+.main-nav a {
+  margin-left: 1rem; /* Space out navigation links horizontally */
+  font-size: 0.95rem; /* Slightly smaller than main body text */
+  padding-bottom: 0.15rem; /* Space under each link to prepare for border underline */
+  border-bottom: 2px solid transparent; /* Invisible underline for smooth hover transition */
+}
+
+/* Hover and active styles for header navigation links */
+.main-nav a:hover,
+.main-nav a.is-active {
+  border-bottom-color: #38bdf8; /* Show a blue underline for the active or hovered link */
+}
+
+/* Shared styles for each main section of the page */
+.section {
+  padding: 4rem 0; /* Vertical spacing above and below each section */
+}
+
+/* Background for odd-numbered sections */
+.section:nth-of-type(odd) {
+  background: radial-gradient(circle at top left, #1e293b, #020617); /* Subtle gradient from dark gray-blue to almost black */
+}
+
+/* Background for even-numbered sections */
+.section:nth-of-type(even) {
+  background: radial-gradient(circle at top right, #0f172a, #020617); /* Slightly different gradient for visual variety */
+}
+
+/* Heading style inside sections */
+.section h2 {
+  margin-top: 0; /* Remove extra space above the heading */
+  margin-bottom: 0.75rem; /* Add space below the heading */
+  font-size: 1.6rem; /* Make section headings larger than normal text */
+}
+
+/* Paragraph style inside sections */
+.section p {
+  max-width: 48rem; /* Limit line length for readability */
+  line-height: 1.6; /* Increase line spacing for easier reading */
+}
+
+/* Unordered list inside the intro section */
+.section-intro ul {
+  padding-left: 1.2rem; /* Indent list items slightly from the left edge */
+}
+
+/* List items in the intro section */
+.section-intro li {
+  margin-bottom: 0.25rem; /* Small space below each list item */
+}
+
+/* Gallery layout and plugin styles */
+.section-gallery .gallery-grid {
+  display: grid; /* Use CSS grid layout for the gallery */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Responsive columns with a minimum width */
+  gap: 1.5rem; /* Space between gallery items */
+  margin-top: 1.5rem; /* Space above the grid */
+}
+
+/* Each image container in the gallery */
+.gallery-grid figure {
+  position: relative; /* Allow absolutely positioned overlay inside */
+  margin: 0; /* Remove default figure margin */
+  overflow: hidden; /* Hide any content overflowing the rounded corners */
+  border-radius: 0.75rem; /* Round the corners of the image container */
+  border: 1px solid rgba(148, 163, 184, 0.3); /* Subtle border around each figure */
+  background: #020617; /* Fallback background color behind gradients */
+  cursor: pointer; /* Show pointer cursor to indicate interactivity */
+  transform: translateY(0); /* Default position for hover animation */
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; /* Smooth hover transitions */
+}
+
+/* Hover effect for each gallery figure */
+.gallery-grid figure:hover {
+  transform: translateY(-4px); /* Slightly lift the figure on hover */
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.8); /* Add a deeper shadow under the figure */
+  border-color: #38bdf8; /* Change border color to blue on hover */
+}
+
+/* Generic placeholder block used to simulate images with gradients */
+.img-placeholder {
+  width: 100%; /* Make placeholder fill container width */
+  padding-top: 68%; /* Use padding-top to create a fixed aspect ratio (approx. 3:2) */
+  background-size: cover; /* Ensure background gradient covers the entire block */
+  background-position: center; /* Center the background gradient */
+  filter: saturate(1.1); /* Slightly increase color saturation for vibrancy */
+}
+
+/* First placeholder: green to blue gradient */
+.img1 {
+  background-image: linear-gradient(120deg, #22c55e, #0ea5e9); /* Diagonal gradient from green to blue */
+}
+
+/* Second placeholder: pink to orange gradient */
+.img2 {
+  background-image: linear-gradient(135deg, #fb7185, #f97316); /* Diagonal gradient from pink to orange */
+}
+
+/* Third placeholder: indigo to pink gradient */
+.img3 {
+  background-image: linear-gradient(120deg, #6366f1, #ec4899); /* Diagonal gradient from indigo to pink */
+}
+
+/* Overlay that appears over a highlighted image (driven by imageHighlight plugin) */
+.ih-overlay {
+  position: absolute; /* Position overlay relative to the figure container */
+  inset: 0; /* Stretch overlay to cover entire figure (top, right, bottom, left = 0) */
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.9)); /* Dark gradient overlay for caption area */
+  opacity: 0; /* Start fully transparent */
+  transition: opacity 200ms ease; /* Fade overlay in and out smoothly */
+  display: flex; /* Use flexbox for caption positioning */
+  align-items: flex-end; /* Align caption content to the bottom of the overlay */
+  padding: 0.9rem 1rem; /* Space inside overlay around the caption */
+}
+
+/* Caption text container at the bottom of the overlay */
+.ih-caption {
+  font-size: 0.9rem; /* Slightly smaller caption text */
+  color: #e5e7eb; /* Light text for contrast against dark overlay */
+}
+
+/* "Image Highlight" label row above the caption text */
+.ih-label {
+  display: inline-flex; /* Lay out label text and dot in a horizontal row */
+  align-items: center; /* Vertically center label contents */
+  font-size: 0.75rem; /* Small uppercase label */
+  text-transform: uppercase; /* Convert label text to uppercase */
+  font-weight: 600; /* Make label slightly bold */
+  letter-spacing: 0.08em; /* Add spacing between letters for a badge-like feel */
+  color: #38bdf8; /* Blue label text color */
+  margin-bottom: 0.3rem; /* Space between label and caption text */
+}
+
+/* Small colored dot that appears to the left of the label text */
+.ih-label-dot {
+  width: 6px; /* Width of the circular dot */
+  height: 6px; /* Height of the circular dot */
+  border-radius: 999px; /* Fully round the dot (circle) */
+  background: #22c55e; /* Green color for the dot */
+  margin-right: 0.4rem; /* Space between dot and label text */
+}
+
+/* When a figure has the ih-active class, make its overlay visible */
+.ih-active .ih-overlay {
+  opacity: 1; /* Fade overlay in fully */
+}
+
+/* Contact form container styles */
+.contact-form {
+  margin-top: 1.5rem; /* Space above the form */
+  max-width: 32rem; /* Limit form width for readability */
+  display: grid; /* Use grid layout for stacked form fields */
+  gap: 1rem; /* Space between each form field group */
+}
+
+/* Individual label+field groups inside the form */
+.contact-form label {
+  display: grid; /* Stack label text and input/textarea vertically */
+  gap: 0.4rem; /* Space between label text and its input element */
+  font-size: 0.9rem; /* Slightly smaller label text size */
+}
+
+/* Text inputs and textareas share common styling */
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem 0.75rem; /* Space inside the input field */
+  border-radius: 0.5rem; /* Round the corners of inputs */
+  border: 1px solid rgba(148, 163, 184, 0.5); /* Subtle light gray border */
+  background: rgba(15, 23, 42, 0.8); /* Semi-transparent dark background for inputs */
+  color: #e5e7eb; /* Light text color inside inputs */
+  outline: none; /* Remove default outline; focus will be handled below */
+  font-family: inherit; /* Match the body's font-family */
+  font-size: 0.9rem; /* Slightly smaller input text */
+}
+
+/* Focus styles for inputs and textareas */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #38bdf8; /* Highlight border in blue on focus */
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5); /* Add a subtle blue glow around the field */
+}
+
+/* Submit button styling */
+.contact-form button {
+  justify-self: flex-start; /* Align button to the left of the form grid */
+  padding: 0.55rem 1.4rem; /* Space inside the button */
+  border-radius: 999px; /* Fully round button for a pill shape */
+  border: none; /* Remove default button border */
+  background: linear-gradient(135deg, #38bdf8, #22c55e); /* Gradient background from blue to green */
+  color: #0f172a; /* Dark text color for contrast against light gradient */
+  font-weight: 600; /* Make button label bold */
+  cursor: pointer; /* Show hand cursor to indicate clickability */
+  font-size: 0.9rem; /* Button text size */
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.5); /* Drop shadow to lift button off the page */
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease; /* Smooth hover/active transitions */
+}
+
+/* Hover effect for the submit button */
+.contact-form button:hover {
+  transform: translateY(-1px); /* Slightly raise the button on hover */
+  filter: brightness(1.05); /* Brighten the button a bit */
+  box-shadow: 0 18px 38px rgba(56, 189, 248, 0.75); /* Deepen the shadow while hovering */
+}
+
+/* Active (pressed) state for the submit button */
+.contact-form button:active {
+  transform: translateY(0); /* Return button to original position when clicked */
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.55); /* Slightly smaller shadow when pressed */
+}
+
+/* Footer at the bottom of the page */
+.site-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.25); /* Top border separating footer from content */
+  padding: 1.5rem 0; /* Vertical padding inside footer */
+  text-align: center; /* Center footer text horizontally */
+  font-size: 0.85rem; /* Slightly smaller font size for footer text */
+  background: #020617; /* Very dark background color for footer */
+  color: #9ca3af; /* Muted gray text color for footer */
+}
+

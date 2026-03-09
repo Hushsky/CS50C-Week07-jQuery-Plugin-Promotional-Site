@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS50C Week 7 jQuery Plugins Demo</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>CS50C - Week 7 jQuery Plugins Demo</h1>
+        <nav class="main-nav">
+          <a href="#intro">Intro</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="intro" class="section section-intro">
+        <div class="container">
+          <h2>Welcome</h2>
+          <p>
+            This simple page demonstrates two jQuery-style plugins that enhance the HTML-based experience with
+           the help of  <strong>AI-coding assistance</strong>.
+          </p>
+          <ul>
+            <li>Smooth scrolling for navigation links.</li>
+            <li>Image highlight and caption effects for a small gallery.</li>
+          </ul>
+        
+        </div>
+      </section>
+
+      <section id="gallery" class="section section-gallery">
+        <div class="container">
+          <h2>Image Gallery (Image Highlight Plugin)</h2>
+          <p>Hover over an image to see the highlight and caption effect.</p>
+          <div class="gallery-grid js-image-highlight">
+            <figure data-caption="Peaceful mountain view">
+              <div class="img-placeholder img1"></div>
+            </figure>
+            <figure data-caption="Sunset over the ocean">
+              <div class="img-placeholder img2"></div>
+            </figure>
+            <figure data-caption="Forest path in autumn">
+              <div class="img-placeholder img3"></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-contact">
+        <div class="container">
+          <h2>Contact</h2>
+          <p>
+            This section is just here so you can test the smooth-scrolling
+            plugin by clicking the navigation links at the top of the page.
+          </p>
+          <form class="contact-form">
+            <label>
+              Name
+              <input type="text" placeholder="Your name" />
+            </label>
+            <label>
+              Email
+              <input type="email" placeholder="you@example.com" />
+            </label>
+            <label>
+              Message
+              <textarea rows="4" placeholder="Your message"></textarea>
+            </label>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Week 7 jQuery Plugins Demo</p>
+      </div>
+    </footer>
+
+    <!-- Local "jQuery-lite" library and plugins -->
+    <script src="assets/js/jquery-lite.js"></script>
+    <script src="assets/js/jquery.smoothScroll.js"></script>
+    <script src="assets/js/jquery.imageHighlight.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+  </html>
+
